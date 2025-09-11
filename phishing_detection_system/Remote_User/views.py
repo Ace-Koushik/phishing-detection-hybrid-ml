@@ -2,7 +2,8 @@ from django.db.models import Count
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 import pandas as pd
-
+import os
+from django.conf import settings
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 from sklearn.metrics import accuracy_score
@@ -61,7 +62,7 @@ def Predict_URL_Type(request):
         if request.method == "POST":
             url = request.POST.get('url')
 
-        data = pd.read_csv("Datasets.csv",encoding='latin-1')
+        import os from django.conf import settings csv_path = os.path.join(settings.BASE_DIR, "phishing_detection_system", "Datasets", "Datasets.csv") data = pd.read_csv(csv_path, encoding='latin-1')
 
         def apply_results(results):
             if (results == "benign"):
