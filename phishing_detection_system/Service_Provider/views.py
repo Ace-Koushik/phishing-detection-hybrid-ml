@@ -7,6 +7,9 @@ import datetime
 import xlwt
 from django.http import HttpResponse
 import pandas as pd
+import os
+from django.conf import settings
+
 
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
@@ -111,7 +114,7 @@ def Download_Predicted_DataSets(request):
 
 def train_model(request):
     detection_accuracy.objects.all().delete()
-    data = pd.read_csv("Datasets.csv", encoding='latin-1')
+    import os     from django.conf import settings     csv_path = os.path.join(settings.BASE_DIR, "phishing_detection_system", "Datasets", "Datasets.csv")     data = pd.read_csv(csv_path, encoding='latin-1')
 
     def apply_results(results):
         if (results == "benign"):
